@@ -1,0 +1,24 @@
+name: discussion-forum
+
+services:
+  database:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: db
+
+  redis-storage:
+    image: redis:8.4-alpine
+
+  app:
+    depends_on:
+      - redis-storage
+      - database
+    build:
+      dockerfile: ./Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - type: bind
+        source: .
+        target: /application
